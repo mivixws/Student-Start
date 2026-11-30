@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudentStart — стажировки в Кыргызстане</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f2;--bg2:#e8e8e6;--card:#f9f9f8;--ink:#1c1c1c;--mut:#5c5c5c;--line:#b9b9b6;--chip:#e2e2df;--grid:rgba(0,0,0,.045);--inv:#1c1c1c;--invt:#f6f5f2;--ok:#e2e2df;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1a19;--bg2:#252524;--card:#202020;--ink:#f1f0ec;--mut:#a5a5a1;--line:#4a4a48;--chip:#333331;--grid:rgba(255,255,255,.04);--inv:#f1f0ec;--invt:#1a1a19;--ok:#333331}}
+:root[data-theme="dark"]{--bg:#1a1a19;--bg2:#252524;--card:#202020;--ink:#f1f0ec;--mut:#a5a5a1;--line:#4a4a48;--chip:#333331;--grid:rgba(255,255,255,.04);--inv:#f1f0ec;--invt:#1a1a19;--ok:#333331}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;min-height:100vh;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px;width:100%}
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
+.logo i{width:32px;height:32px;background:var(--inv);color:var(--invt);display:grid;place-items:center;font-style:normal;font-weight:700;border-radius:2px}
+nav{display:flex;align-items:center;gap:26px}
+nav a{font-size:14px;text-decoration:none;color:var(--mut);padding:22px 0 20px;border-bottom:2px solid transparent}
+nav a.on{color:var(--ink);font-weight:600;border-color:var(--ink)}
+nav a.prof{border:1px solid var(--line);padding:10px 18px;color:var(--ink);display:flex;gap:8px;align-items:center;margin-left:4px}
+nav a.prof.on{border-color:var(--ink)}
+.burger{display:none;border:1px solid var(--line);background:none;padding:8px 12px}
+main{flex:1}
+.hero{background:var(--bg2);border-bottom:1px solid var(--line);padding:56px 0 0;position:relative}
+.hero .wrap{position:relative}
+.eyebrow{font-size:11px;letter-spacing:.14em;font-weight:600;color:var(--mut);text-transform:uppercase}
+h1{font-size:clamp(40px,6.4vw,72px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:18px 0 22px;max-width:560px}
+.lead{color:var(--mut);font-size:18px;margin-bottom:34px}
+.art{position:absolute;right:40px;top:0;width:420px;height:300px;display:block}
+.art b{position:absolute;border:1px solid var(--line);background:var(--chip);display:block}
+.art b:nth-child(1){left:0;top:50px;width:145px;height:200px;transform:rotate(-4deg)}
+.art b:nth-child(2){left:215px;top:0;width:170px;height:225px;transform:rotate(3deg);display:grid;place-items:center}
+.art b:nth-child(3){left:285px;top:176px;width:100px;height:110px;background:transparent}
+.sbar{display:flex;background:var(--card);border:1px solid var(--ink);box-shadow:6px 6px 0 var(--line);position:relative;margin-bottom:-1px;transform:translateY(34px)}
+.sbar .f{flex:1;display:flex;align-items:center;gap:12px;padding:0 18px;min-height:62px}
+.sbar input{border:0;background:none;outline:0;width:100%;font-size:16px}
+.sbar .loc{flex:0 0 28%;border-left:1px solid var(--line)}
+.sbar select{border:0;background:none;outline:0;width:100%;font-size:16px}
+.btn{background:var(--inv);color:var(--invt);border:1px solid var(--inv);font-weight:600;padding:0 30px;font-size:15px}
+.btn.o{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.spacer{height:34px;background:var(--bg2)}
+section{padding:56px 0}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;gap:12px}
+.sh h2{font-size:28px;letter-spacing:-.02em;font-weight:700}
+.sh a,.link{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer;background:none;border:0}
+.dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.dir{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);padding:20px;text-align:left;width:100%}
+.dir:hover{border-color:var(--ink);background:var(--bg2)}
+.ic{width:36px;height:36px;background:var(--chip);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.dir div{flex:1}.dir b{display:block;font-size:15px}.dir small{color:var(--mut);font-size:12px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:12px}
+.card:hover{border-color:var(--ink)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start}
+.tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:var(--chip);padding:4px 8px;font-weight:600;color:var(--mut);align-self:flex-start}
+.card h3{font-size:18px;font-weight:500}.card .co{font-size:13px;color:var(--mut)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mut)}
+.meta span{display:flex;gap:6px;align-items:center}
+.acts{display:flex;gap:10px;margin-top:auto}
+.acts button{flex:1;padding:12px;font-weight:600;font-size:13px}
+.bm{width:34px;height:34px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.bm.on{background:var(--inv);color:var(--invt)}
+.cta{background:var(--inv);color:var(--invt);padding:44px 48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:30px;margin:8px 0 12px;letter-spacing:-.02em}.cta p{opacity:.75}.cta .eyebrow{color:inherit;opacity:.7}
+.cta button{background:var(--invt);color:var(--inv);border:0;padding:16px 26px;font-weight:600}
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:28px 0;margin-top:40px}
+footer .wrap{display:flex;align-items:center;gap:24px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+footer .logo{font-size:15px;color:var(--ink)}footer .logo i{width:26px;height:26px}footer .r{margin-left:auto}
+.ph{padding:44px 0 8px}.ph h1{font-size:44px;letter-spacing:-.03em;font-weight:500;margin:10px 0 10px}.ph p{color:var(--mut)}
+.search2{display:flex;background:var(--bg2);border:1px solid var(--line);padding:6px;gap:6px;margin:28px 0 36px}
+.search2 .f{flex:1;background:var(--card);display:flex;align-items:center;gap:10px;padding:0 16px}
+.search2 input{border:0;background:none;outline:0;width:100%;padding:16px 0}
+.search2 .btn{padding:0 28px}
+.cat{display:grid;grid-template-columns:210px 1fr;gap:28px}
+aside{border-top:2px solid var(--ink)}
+aside .fh{display:flex;justify-content:space-between;align-items:center;padding:16px 0 12px}
+aside .fh button{background:none;border:0;font-size:12px;text-decoration:underline;color:var(--mut)}
+aside h4{font-size:13px;margin:16px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+aside label{display:flex;gap:10px;align-items:center;font-size:13px;margin-bottom:10px;cursor:pointer}
+aside input{accent-color:var(--ink);width:14px;height:14px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px;color:var(--mut)}
+.bar select{border:1px solid var(--line);background:var(--card);padding:5px 8px;font-size:12px}
+.empty{border:1px dashed var(--line);padding:48px;text-align:center;color:var(--mut);grid-column:1/-1}
+.pf{display:flex;align-items:center;gap:22px;padding:48px 0 28px;border-bottom:1px solid var(--ink);margin-bottom:24px;flex-wrap:wrap}
+.av{width:76px;height:76px;border-radius:50%;border:1px solid var(--line);background:var(--chip);display:grid;place-items:center}
+.pf h1{font-size:34px;margin:6px 0;letter-spacing:-.02em;font-weight:500}.pf p{font-size:13px;color:var(--mut)}
+.pf .o{margin-left:auto;padding:14px 20px;font-weight:600;font-size:13px}
+.pg{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);padding:20px;margin-bottom:20px}
+.box h3{font-size:16px;font-weight:600;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}
+.box h3 a{font-size:12px;text-decoration:underline;font-weight:500;cursor:pointer}
+.box p{font-size:13px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--chip);border:1px solid var(--line);padding:5px 10px;font-size:12px}
+.row{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.row .t{flex:1}.row b{font-size:13px;display:block}.row small{font-size:12px;color:var(--mut)}
+.st{font-size:11px;padding:7px 12px;background:var(--ok);min-width:104px;text-align:center;font-weight:500}
+.st.inv{background:var(--inv);color:var(--invt)}
+dialog{border:1px solid var(--ink);background:var(--card);color:var(--ink);padding:28px;max-width:520px;width:calc(100% - 32px);margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{font-size:22px;margin:12px 0 4px}dialog p{font-size:14px;color:var(--mut);margin:12px 0}
+dialog .acts{margin-top:20px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--inv);color:var(--invt);padding:12px 20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+#toast.on{opacity:1}
+.form{display:grid;gap:14px}.form label{font-size:13px;display:grid;gap:6px}.form input{border:1px solid var(--line);background:var(--bg);padding:11px 12px}
+.about p{max-width:640px;color:var(--mut);margin-bottom:14px;line-height:1.6}
+@media(max-width:900px){.dirs{grid-template-columns:repeat(2,1fr)}.cards3{grid-template-columns:1fr 1fr}.art{display:none}.cat,.pg{grid-template-columns:1fr}}
+@media(max-width:680px){nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid var(--line);padding:8px 24px 16px}nav.open{display:flex}nav a{padding:12px 0;border:0}.burger{display:block}.cards3,.cards2{grid-template-columns:1fr}.sbar{flex-direction:column}.sbar .loc{border-left:0;border-top:1px solid var(--line)}.sbar .btn{padding:16px}.search2{flex-direction:column}.search2 .btn{padding:14px}.cta{padding:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#home"><i>S</i>StudentStart</a>
+<button class="burger" id="burger" aria-label="Меню">Меню</button>
+<nav id="nav">
+<a href="#home" data-p="home">Главная</a><a href="#internships" data-p="internships">Стажировки</a><a href="#companies" data-p="companies">Компании</a><a href="#about" data-p="about">О платформе</a>
+<a class="prof" href="#profile" data-p="profile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Мой профиль</a>
+</nav></div></header>
+<main id="app"></main>
+<footer><div class="wrap"><a class="logo" href="#home"><i>S</i>StudentStart</a><span>Платформа для старта карьеры студентов Кыргызстана.</span><span class="r">© 2026 StudentStart</span></div></footer>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script>
+var DIRS=["IT и разработка","Маркетинг","Финансы","Дизайн"],CITIES=["Бишкек","Ош","Каракол","Удалённо"],TYPES=["Полный день","Неполный день","Гибкий график"];
+var TITLES={"IT и разработка":["Младший веб-разработчик","Стажёр QA-инженер","Стажёр по аналитике данных","Младший Python-разработчик","Стажёр DevOps","Помощник системного администратора"],"Маркетинг":["Стажёр в отдел маркетинга","SMM-стажёр","Помощник контент-менеджера","Стажёр по email-маркетингу","Ассистент проектного менеджера","Стажёр по PR"],"Финансы":["Ассистент финансового отдела","Стажёр-бухгалтер","Стажёр в отдел кредитования","Помощник финансового аналитика","Стажёр по аудиту","Стажёр казначейства"],"Дизайн":["Стажёр-дизайнер","UX/UI-стажёр","Графический дизайнер-стажёр","Стажёр по моушн-дизайну","Помощник арт-директора","Стажёр по брендингу"]};
+var COS=["ОсОО «ТехноСофт»","Digital Nomads KG","Финанс Групп","Studio 312","PeakSoft House","Bishkek Labs","Алатоо Банк","Nomad Creative"];
+var DUR=["3 месяца","4 месяца","6 месяцев","2 месяца"];
+var JOBS=[];
+(function(){var id=0;for(var r=0;r<6;r++)DIRS.forEach(function(d,di){var c=COS[(r*3+di*2)%COS.length];JOBS.push({id:++id,dir:d,title:TITLES[d][r],co:c,city:CITIES[(r+di)%4],type:TYPES[(r*2+di)%3],dur:DUR[(r+di)%4],new:id})})})();
+// порядок как на макете
+JOBS.unshift(JOBS.splice(JOBS.findIndex(function(j){return j.title=="Младший веб-разработчик"}),1)[0]);
+JOBS.unshift(JOBS.splice(JOBS.findIndex(function(j){return j.title=="Стажёр в отдел маркетинга"}),1)[0]);
+JOBS[0].co="ОсОО «ТехноСофт»";JOBS[0].city="Бишкек";JOBS[0].type="Полный день";JOBS[0].dur="3 месяца";
+JOBS[1].co="Digital Nomads KG";JOBS[1].city="Бишкек / удалённо";JOBS[1].type="Гибкий график";JOBS[1].dur="6 месяцев";
+var S={q:"",city:"Бишкек",fd:[],fc:[],ft:[],sort:"new",saved:{},applied:{},profile:{name:"Алина Ибраимова",email:"alina.i@example.com",phone:"+996 700 123 456",uni:"Кыргызский экономический университет",course:"Маркетинг · Бакалавриат",skills:"SMM, Копирайтинг, Figma, Английский B2, Excel"}};var U={db:null,id:null,reg:false,demo:true};
+var APPS=[{t:"Стажёр в отдел маркетинга",c:"ОсОО «ТехноСофт»",d:"12 июня",s:"На рассмотрении"},{t:"Ассистент проектного менеджера",c:"PeakSoft House",d:"8 июня",s:"Приглашение"},{t:"Дизайнер-стажёр",c:"Studio 312",d:"3 июня",s:"На рассмотрении"}];
+var $=function(s){return document.querySelector(s)};
+var ICO={b:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M9 7V4h6v3M3 13h18"/></svg>',bld:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>',pin:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',clk:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',cal:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>',srch:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',bm:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',arr:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on")},2200)}
+function card(j,small){return '<article class="card"><div class="top"><span class="ic">'+ICO.bld+'</span><button class="bm'+(S.saved[j.id]?' on':'')+'" data-bm="'+j.id+'" aria-label="В избранное">'+ICO.bm+'</button></div><span class="tag">'+j.dir+'</span><div><h3>'+esc(j.title)+'</h3><div class="co">'+esc(j.co)+'</div></div><div class="meta"><span>'+ICO.pin+esc(j.city)+'</span><span>'+ICO.clk+j.type+'</span>'+(small?'':'<span>'+ICO.cal+j.dur+'</span>')+'</div><div class="acts"><button class="btn o" data-more="'+j.id+'">Подробнее</button>'+(small?'':'<button class="btn" data-apply="'+j.id+'">'+(S.applied[j.id]?'Отклик отправлен':'Откликнуться')+'</button>')+'</div></article>'}
+function filtered(){var q=S.q.trim().toLowerCase();var r=JOBS.filter(function(j){return(!q||(j.title+" "+j.co+" "+j.dir).toLowerCase().indexOf(q)>-1)&&(!S.fd.length||S.fd.indexOf(j.dir)>-1)&&(!S.fc.length||S.fc.some(function(c){return j.city.indexOf(c)>-1}))&&(!S.ft.length||S.ft.indexOf(j.type)>-1)});if(S.sort=="az")r.sort(function(a,b){return a.title.localeCompare(b.title,"ru")});else if(S.sort=="old")r.reverse();return r}
+function plural(n,a){var m=n%10,h=n%100;return a[h>10&&h<20?2:m==1?0:m>1&&m<5?1:2]}
+function home(){var cnt={};JOBS.forEach(function(j){cnt[j.dir]=(cnt[j.dir]||0)+1});
+return '<div class="hero"><div class="wrap"><div class="art"><b></b><b>'+ICO.b.replace(/18/g,"30")+'</b><b></b></div><div class="eyebrow">Карьера начинается здесь</div><h1>Найди первую стажировку в Кыргызстане</h1><p class="lead">Возможности для студентов и выпускников без опыта работы.</p>'+
+'<div class="sbar"><label class="f">'+ICO.srch+'<input id="hq" placeholder="Должность, компания или направление"></label><label class="f loc">'+ICO.pin.replace(/13/g,"18")+'<select id="hc">'+CITIES.map(function(c){return'<option'+(c==S.city?' selected':'')+'>'+c+'</option>'}).join("")+'</select></label><button class="btn" id="hgo">Найти</button></div></div></div><div class="spacer"></div>'+
+'<section><div class="wrap"><div class="sh"><h2>Популярные направления</h2><a href="#internships">Все направления</a></div><div class="dirs">'+DIRS.map(function(d,i){return'<button class="dir" data-dir="'+d+'"><span class="ic">'+[ICO.b,ICO.bm,ICO.cal,ICO.bld][i]+'</span><div><b>'+d+'</b><small>'+cnt[d]+' '+plural(cnt[d],["вакансия","вакансии","вакансий"])+'</small></div>'+ICO.arr+'</button>'}).join("")+'</div></div></section>'+
+'<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Новые стажировки</h2><a href="#internships">Смотреть все</a></div><div class="cards3">'+JOBS.slice(0,3).map(function(j){return card(j,true)}).join("")+'</div></div></section>'+
+'<section style="padding-top:0"><div class="wrap"><div class="cta"><div><div class="eyebrow">Твой следующий шаг</div><h2>Начни карьеру уже сегодня</h2><p>Создай профиль и откликайся на подходящие стажировки.</p></div><button data-go="profile">Создать профиль</button></div></div></section>'}
+function cat(){var r=filtered();
+function grp(t,arr,k){return'<h4>'+t+'</h4>'+arr.map(function(v){return'<label><input type="checkbox" data-f="'+k+'" value="'+v+'"'+(S[k].indexOf(v)>-1?' checked':'')+'>'+v+'</label>'}).join("")}
+return'<div class="wrap"><div class="ph"><div class="eyebrow" id="cn">'+JOBS.length+' открытых позиции</div><h1>Каталог стажировок</h1><p>Найдите возможность для старта вашей карьеры.</p></div><div class="search2"><label class="f">'+ICO.srch+'<input id="cq" placeholder="Поиск по должности или компании" value="'+esc(S.q)+'"></label><button class="btn" id="cgo">Найти</button></div><div class="cat"><aside><div class="fh"><b>Фильтры</b><button id="rst">Сбросить</button></div>'+grp("Направление",DIRS,"fd")+grp("Город",CITIES,"fc")+grp("Тип занятости",TYPES,"ft")+'</aside><div><div class="bar"><span>Найдено: <b id="fc2" style="color:var(--ink)"></b></span><select id="srt"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="az">По алфавиту</option></select></div><div class="cards2" id="list"></div></div></div></div>'}
+function fillList(){var r=filtered();$("#fc2").textContent=r.length+" "+plural(r.length,["стажировка","стажировки","стажировок"]);$("#srt").value=S.sort;$("#list").innerHTML=r.length?r.map(function(j){return card(j)}).join(""):'<div class="empty">Ничего не найдено. Измените запрос или нажмите «Сбросить».</div>'}
+function profile(){if(U.db&&!U.reg)return regForm();return(U.db?'':NOTE)+profile0()}function profile0(){var p=S.profile;return'<div class="wrap"><div class="pf"><div class="av"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div><div><div class="eyebrow">Профиль студента</div><h1>'+esc(p.name)+'</h1><p>'+esc(U.demo?"Студентка 3 курса · Бишкек":(p.city||""))+'</p></div><button class="btn o" id="edit">Редактировать профиль</button>'+(U.db?'<button class="btn o" id="del" style="margin-left:0">Выйти и удалить аккаунт</button>':'')+'</div><div class="pg"><div><div class="box"><h3>Контакты</h3><p>'+esc(p.email)+'</p><p>'+esc(p.phone)+'</p><p>'+esc(U.demo?"Бишкек, Кыргызстан":(p.city||""))+'</p></div><div class="box"><h3>Навыки</h3><div class="chips">'+(p.skills||"").split(",").map(function(s){s=s.trim();return s?"<span>"+esc(s)+"</span>":""}).join("")+'</div></div></div><div><div class="box"><h3>Образование <a>Изменить</a></h3><div class="row" style="border-top:1px solid var(--line)"><span class="ic">'+ICO.b+'</span><div class="t"><b>'+esc(p.uni)+'</b><small>'+esc(p.course)+'</small></div></div></div><div class="box"><h3>Мои заявки <a data-go="internships">Найти стажировку</a></h3><small style="color:var(--mut);display:block;margin-top:-8px;margin-bottom:8px">Отслеживайте статус откликов</small>'+(APPS.length?"":"<p style='color:var(--mut);font-size:13px'>Заявок пока нет. Откликнитесь на стажировку в каталоге.</p>")+APPS.map(function(a){return'<div class="row"><span class="ic">'+ICO.bld+'</span><div class="t"><b>'+esc(a.t)+'</b><small>'+esc(a.c)+'</small></div><small>Отправлено<br>'+a.d+'</small><span class="st'+(a.s=="Приглашение"?' inv':'')+'">'+a.s+'</span></div>'}).join("")+'</div></div></div></div>'}
+function companies(){var m={};JOBS.forEach(function(j){(m[j.co]=m[j.co]||[]).push(j)});return'<div class="wrap"><div class="ph"><div class="eyebrow">Работодатели</div><h1>Компании</h1><p>Организации, которые берут стажёров без опыта.</p></div><div class="cards3" style="margin-top:28px">'+Object.keys(m).map(function(c){return'<article class="card"><span class="ic">'+ICO.bld+'</span><h3>'+esc(c)+'</h3><div class="co">'+m[c].length+' '+plural(m[c].length,["стажировка","стажировки","стажировок"])+'</div><div class="acts"><button class="btn o" data-co="'+esc(c)+'">Смотреть вакансии</button></div></article>'}).join("")+'</div></div>'}
+function about(){return'<div class="wrap about"><div class="ph"><div class="eyebrow">О платформе</div><h1>StudentStart</h1></div><p>StudentStart помогает студентам и выпускникам Кыргызстана найти первую стажировку без опыта работы.</p><p>Выберите направление и город, откликнитесь на вакансию и следите за статусом заявки в профиле.</p></div>'}
+var VIEWS={home:home,internships:cat,companies:companies,about:about,profile:profile};
+function route(){var p=(location.hash||"#home").slice(1);if(!VIEWS[p])p="home";$("#app").innerHTML=VIEWS[p]();document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.p==p||(p=="home"&&a.dataset.p=="home"))});$("#nav").classList.remove("open");if(p=="internships")fillList();window.scrollTo(0,0)}
+function go(p){if(location.hash=="#"+p)route();else location.hash=p}
+function more(id){var j=JOBS.find(function(x){return x.id==id});var d=$("#dlg");d.innerHTML='<span class="tag">'+j.dir+'</span><h3>'+esc(j.title)+'</h3><div class="co" style="color:var(--mut)">'+esc(j.co)+'</div><div class="meta" style="margin-top:12px"><span>'+ICO.pin+esc(j.city)+'</span><span>'+ICO.clk+j.type+'</span><span>'+ICO.cal+j.dur+'</span></div><p>Стажировка для студентов и выпускников без опыта. Вы получите наставника, реальные задачи и возможность остаться в команде после окончания программы.</p><div class="acts"><button class="btn o" value="x" id="dx">Закрыть</button><button class="btn" id="da" data-apply="'+j.id+'">'+(S.applied[j.id]?'Отклик отправлен':'Откликнуться')+'</button></div>';d.showModal();$("#dx").onclick=function(){d.close()}}
+function apply(id){var j=JOBS.find(function(x){return x.id==id});if(S.applied[id]){toast("Вы уже откликнулись");return}S.applied[id]=1;APPS.unshift({t:j.title,c:j.co,d:"сегодня",s:"На рассмотрении"});toast("Отклик отправлен: "+j.title);persist();document.querySelectorAll('[data-apply="'+id+'"]').forEach(function(b){b.textContent="Отклик отправлен"})}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-bm],[data-more],[data-apply],[data-dir],[data-go],[data-co],#hgo,#cgo,#rst,#edit");if(!t)return;
+if(t.dataset.bm){var i=t.dataset.bm;S.saved[i]=!S.saved[i];t.classList.toggle("on",!!S.saved[i]);toast(S.saved[i]?"Добавлено в избранное":"Убрано из избранного");persist()}
+else if(t.dataset.more)more(t.dataset.more);
+else if(t.dataset.apply)apply(t.dataset.apply);
+else if(t.dataset.dir){S.fd=[t.dataset.dir];S.fc=[];S.ft=[];S.q="";go("internships")}
+else if(t.dataset.co){S.q=t.dataset.co;S.fd=[];S.fc=[];S.ft=[];go("internships")}
+else if(t.dataset.go)go(t.dataset.go);
+else if(t.id=="hgo"){S.q=$("#hq").value;S.city=$("#hc").value;S.fc=S.city=="Бишкек"?["Бишкек"]:[S.city];S.fd=[];S.ft=[];go("internships")}
+else if(t.id=="cgo"){S.q=$("#cq").value;fillList()}
+else if(t.id=="rst"){S.q="";S.fd=[];S.fc=[];S.ft=[];route()}
+else if(t.id=="edit"){var p=S.profile,d=$("#dlg");d.innerHTML='<h3>Редактировать профиль</h3><div class="form" style="margin-top:16px"><label>Имя<input id="en" value="'+esc(p.name)+'"></label><label>Email<input id="ee" value="'+esc(p.email)+'"></label><label>Телефон<input id="ep" value="'+esc(p.phone)+'"></label><label>Университет<input id="eu" value="'+esc(p.uni)+'"></label><label>Направление и степень<input id="ec" value="'+esc(p.course)+'"></label><label>Навыки через запятую<input id="es" value="'+esc(p.skills||'')+'"></label></div><div class="acts"><button class="btn o" id="dx">Отмена</button><button class="btn" id="ds">Сохранить</button></div>';d.showModal();$("#dx").onclick=function(){d.close()};$("#ds").onclick=function(){p.name=$("#en").value||p.name;p.email=$("#ee").value||p.email;p.phone=$("#ep").value||p.phone;p.uni=$("#eu").value||p.uni;p.course=$("#ec").value||p.course;p.skills=$("#es").value;d.close();saveProfile();route();toast("Профиль сохранён")}}});
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.f){var a=S[t.dataset.f],i=a.indexOf(t.value);i>-1?a.splice(i,1):a.push(t.value);fillList()}else if(t.id=="srt"){S.sort=t.value;fillList()}});
+document.addEventListener("input",function(e){if(e.target.id=="cq"){S.q=e.target.value;fillList()}});
+document.addEventListener("keydown",function(e){if(e.key=="Enter"){if(e.target.id=="hq")$("#hgo").click();if(e.target.id=="cq")$("#cgo").click()}});
+var NOTE='<div class="wrap"><div class="box" style="margin-top:24px;font-size:13px">Регистрация и вход доступны после входа в claude.ai. Сейчас показан демо-профиль.</div></div>';
+function regForm(){return'<div class="wrap" style="max-width:560px"><div class="ph"><div class="eyebrow">Регистрация</div><h1>Создайте профиль</h1><p>Данные сохраняются в вашем аккаунте и видны только вам.</p></div><div class="box form" style="margin-top:24px"><label>Имя и фамилия<input id="rn" autocomplete="name"></label><label>Email<input id="re" type="email" autocomplete="email"></label><label>Телефон<input id="rp" type="tel" placeholder="+996"></label><label>Университет<input id="ru"></label><label>Направление и степень<input id="rc" placeholder="Маркетинг · Бакалавриат"></label><label>Навыки через запятую<input id="rs"></label><div id="rerr" style="color:var(--mut);font-size:13px;min-height:18px"></div><button class="btn" id="reg" style="padding:14px">Зарегистрироваться</button></div></div>'}
+function ref(n){return U.db.collection("data/users/"+U.id).doc(n)}
+function persist(){if(U.db&&U.reg)ref("state").set({saved:S.saved,applied:S.applied,apps:APPS}).catch(function(){toast("Не удалось сохранить")})}
+function saveProfile(){if(U.db&&U.reg)ref("profile").set(S.profile).catch(function(){toast("Не удалось сохранить")})}
+document.addEventListener("click",function(e){var t=e.target.closest("#reg,#del");if(!t)return;if(t.id=="reg"){var v=function(i){return $(i).value.trim()};var n=v("#rn"),m=v("#re");if(!n||!/^\S+@\S+\.\S+$/.test(m)){$("#rerr").textContent="Укажите имя и корректный email.";return}S.profile={name:n,email:m,phone:v("#rp"),uni:v("#ru")||"—",course:v("#rc")||"—",skills:v("#rs"),city:"Бишкек, Кыргызстан"};ref("profile").set(S.profile).then(function(){U.reg=true;U.demo=false;S.saved={};S.applied={};APPS=[];persist();route();toast("Вы зарегистрированы")}).catch(function(){$("#rerr").textContent="Не удалось сохранить. Попробуйте позже."})}else{if(!t.dataset.arm){t.dataset.arm=1;t.textContent="Нажмите ещё раз для удаления";return}Promise.all([ref("profile").delete(),ref("state").delete()]).then(function(){U.reg=false;S.saved={};S.applied={};APPS=[];route();toast("Аккаунт удалён")})}});
+(async function(){try{var us=await claude.use("user"),db=await claude.use("db");if(!us||!db)return;U.db=db;U.id=await us.id();U.demo=false;var p=await ref("profile").get();if(p.exists){U.reg=true;S.profile=Object.assign(S.profile,p.data());APPS=[];var st=await ref("state").get();if(st.exists){var d=st.data();S.saved=d.saved||{};S.applied=d.applied||{};APPS=d.apps||[]}}route()}catch(e){}})();
+$("#burger").onclick=function(){$("#nav").classList.toggle("open")};
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
